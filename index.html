@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation | Prathamesh & Pooja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+ 
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+ 
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+ 
+    body {
+      background: #0d0a0a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+ 
+    /* Floating Music Controller */
+    .music-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 9999;
+      background: rgba(255, 215, 0, 0.25);
+      border: 1px solid #ffd700;
+      color: #ffd700;
+      padding: 12px 20px;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+    .music-btn:hover {
+      background: #ffd700;
+      color: #1a1a1a;
+      transform: scale(1.05);
+    }
+ 
+    /* Section Base */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+    }
+ 
+    .container {
+      max-width: 850px;
+      width: 100%;
+      z-index: 2;
+    }
+ 
+    /* 1. Ganesha Section */
+    #ganesha-sec {
+      background: radial-gradient(circle, #2d0b16 0%, #120307 100%);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+    }
+    .ganesha-frame {
+      display: inline-block;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      border: 2px dashed #ffd700;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+      animation: pulseGlow 3.5s infinite ease-in-out;
+    }
+    .ganesha-img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 10px;
+      display: block;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 215, 0, 0.3); }
+      50% { transform: scale(1.04); box-shadow: 0 0 45px rgba(255, 215, 0, 0.6); }
+    }
+    .shloka {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #ffd700;
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+    .guest-welcome {
+      margin-top: 30px;
+      font-size: 18px;
+      background: rgba(255, 215, 0, 0.1);
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #ffe680;
+    }
+ 
+    /* 2. Couple Section */
+    #couple-sec {
+      background: linear-gradient(135deg, #1f0d1a 0%, #380827 50%, #1f0d1a 100%);
+    }
+    .couple-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 38px;
+      color: #ffd700;
+      margin-bottom: 25px;
+    }
+    .couple-photo-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 25px;
+    }
+    .couple-img {
+      width: 210px;
+      height: 270px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 120px 120px 20px 20px; /* Elegant royal arch shape */
+      border: 4px solid #ffd700;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.7);
+      transition: transform 0.4s ease;
+    }
+    .couple-img:hover {
+      transform: scale(1.03);
+    }
+    .couple-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 20px;
+      padding: 35px 25px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .person-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .parents {
+      font-size: 15px;
+      color: #d1b89d;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .ampersand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 65px;
+      color: #ffd700;
+      margin: 10px 0;
+      line-height: 1;
+    }
+ 
+    /* 3. Haldi Section (Vibrant Yellow / Turmeric Gold) */
+    #haldi-sec {
+      background: radial-gradient(circle, #573e00 0%, #2b1e00 100%);
+      color: #fff9d6;
+    }
+    .haldi-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 60px;
+      color: #ffeb3b;
+      text-shadow: 0 0 15px rgba(255, 235, 59, 0.5);
+    }
+    .event-card {
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid #ffc107;
+      padding: 30px;
+      border-radius: 16px;
+      margin-top: 20px;
+      box-shadow: 0 0 30px rgba(255, 193, 7, 0.2);
+    }
+    .event-date {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: bold;
+      color: #fff;
+    }
+ 
+    /* 4. Wedding Section (Royal Velvet Maroon & Gold) */
+    #wedding-sec {
+      background: radial-gradient(circle, #4a0011 0%, #1f0007 100%);
+      color: #fff;
+    }
+    .wedding-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 38px;
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+    .wedding-card {
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid #e5a93b;
+      padding: 35px 25px;
+      border-radius: 16px;
+      margin-top: 25px;
+      box-shadow: 0 0 35px rgba(229, 169, 59, 0.25);
+    }
+ 
+    /* 5. Venue Section */
+    #venue-sec {
+      background: linear-gradient(180deg, #140508 0%, #080203 100%);
+    }
+    .venue-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: #ffd700;
+      margin-bottom: 20px;
+    }
+    .map-container {
+      width: 100%;
+      height: 280px;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-top: 20px;
+      border: 2px solid rgba(255, 215, 0, 0.3);
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+ 
+    /* 6. Wishes & RSVP Form */
+    #wish-sec {
+      background: #0d0a0a;
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+    }
+    .wish-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 16px;
+      padding: 30px 20px;
+      margin-top: 20px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid #c9a050;
+      border-radius: 8px;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+    .submit-btn {
+      background: linear-gradient(45deg, #d4af37, #f7d070);
+      color: #000;
+      border: none;
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+    }
+ 
+    .scroll-hint {
+      margin-top: 30px;
+      font-size: 12px;
+      color: rgba(255, 215, 0, 0.6);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(8px); }
+      60% { transform: translateY(4px); }
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- Background Music Audio Element -->
+  <audio id="weddingMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=indian-classical-flute-112705.mp3" type="audio/mp3">
+  </audio>
+ 
+  <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵 Play Music</button>
+ 
+  <!-- 1. Ganesha Blessing Section -->
+  <section id="ganesha-sec">
+    <div class="container" data-aos="zoom-in" data-aos-duration="1200">
+      <div class="ganesha-frame">
+        <img src="ganpati.jpg" alt="Lord Ganesha" class="ganesha-img" />
+      </div>
+      <div class="shloka">
+        ॥ श्री गणेशाय नमः ॥<br>
+        <span style="font-size: 16px; font-style: italic; color: #d1b89d;">"वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"</span>
+      </div>
+      <div class="guest-welcome" id="dynamicGuestBox">
+        Warm welcome to <strong id="guestDisplay">Respected Guest & Family</strong>
+      </div>
+      <div class="scroll-hint">↓ Scroll to open invite ↓</div>
+    </div>
+  </section>
+ 
+  <!-- 2. Couple & Parents Section -->
+  <section id="couple-sec">
+    <div class="container" data-aos="fade-up" data-aos-duration="1000">
+      <h2 class="couple-title">Save The Date</h2>
+ 
+      <!-- Couple Photo -->
+      <div class="couple-photo-wrapper" data-aos="zoom-in" data-aos-delay="150">
+        <img src="couple.jpg" alt="Prathamesh & Pooja" class="couple-img" />
+      </div>
+      
+      <div class="couple-box">
+        <!-- Groom Details -->
+        <div data-aos="fade-right" data-aos-delay="200">
+          <div class="person-name">Prathamesh Gaikar</div>
+          <div class="parents">Son of Mr. Gajanan Gaikar & Mrs. Lata Gaikar</div>
+        </div>
+ 
+        <div class="ampersand">&</div>
+ 
+        <!-- Bride Details -->
+        <div data-aos="fade-left" data-aos-delay="400">
+          <div class="person-name">Pooja Rikame</div>
+          <div class="parents">Daughter of Mr. Parshuram Rikame & Mrs. Priyanka Rikame</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- 3. Haldi Ceremony Section -->
+  <section id="haldi-sec">
+    <div class="container" data-aos="fade-up" data-aos-duration="1000">
+      <div class="haldi-title">Haldi Ceremony</div>
+      <p style="letter-spacing: 1px; color: #ffecb3;">A splash of yellow, love, and laughter</p>
+ 
+      <div class="event-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="event-date">Thursday, 24th December 2026</div>
+        <p style="margin-top: 10px; color: #ffeb3b; font-size: 18px;">Morning: 10:00 AM onwards</p>
+        <p style="margin-top: 8px; font-size: 14px;">Dress Code: Shades of Yellow & Festive Ethnic</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- 4. Wedding Ceremony Section -->
+  <section id="wedding-sec">
+    <div class="container" data-aos="fade-up" data-aos-duration="1000">
+      <div class="wedding-title">Shubh Vivah</div>
+      <p style="letter-spacing: 1px; color: #ffd700;">Two souls, one sacred bond forever</p>
+ 
+      <div class="wedding-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="event-date">Friday, 25th December 2026</div>
+        <p style="margin-top: 10px; color: #ffd700; font-size: 18px;">Muhurat: 12:35 PM (Afternoon)</p>
+        <p style="margin-top: 8px; font-size: 14px;">Followed by Reception & Dinner</p>
+  
+   <!-- 5. Venue Section -->
+  <section id="venue-sec">
+    <div class="container" data-aos="fade-up" data-aos-duration="1000">
+      <h2 class="venue-title">Wedding Venue</h2>
+      <p style="font-size: 18px; color: #fff;">Grand Celebration Hall & Lawns</p>
+      <p style="font-size: 14px; color: #bbb; margin-top: 4px;">Mumbai - Pune Highway, Maharashtra, India</p>
+ 
+      <div class="map-container">
+        <!-- Replace src with your specific Google Maps Embed URL -->
+        <iframe src="https://maps.app.goo.gl/La3oeSiZEpFNF2zp8
